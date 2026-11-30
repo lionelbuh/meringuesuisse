@@ -1,6 +1,6 @@
 # Instagram Reels plan (internal, not linked from the site)
 
-Scripts: `tg.py` (mascot drawing helpers + Thanksgiving reel), `petites.py` (Reel 01 "Meet PETITES"), `reel02.py` (Meiringen legend), `reel03.py` (three flavors).
+Scripts: `tg.py` (mascot drawing helpers + Thanksgiving reel), `petites.py` (Reel 01 "Meet PETITES"), `reel02.py` (Meiringen legend), `reel03.py` (three flavors), `reel04.py` (gift idea), `news.py` + `news_music.py` (FrontStreetMakers news reel with music).
 Run `./get-fonts.sh` first, then `python3 petites.py out.mp4` or `python3 petites.py preview frames.png`.
 Real photos come from `../../images/`. Output: 1080x1920, 30 fps, no audio (music is added in Instagram).
 
@@ -17,7 +17,7 @@ Real photos come from `../../images/`. Output: 1080x1920, 30 fps, no audio (musi
 | Thu Nov 19 | TG | Thanksgiving (done: tg.py) |
 | Mon Nov 23 | 02 | Swiss story: Meiringen legend (done: reel02.py) |
 | Thu Nov 26 | 03 | Happy Thanksgiving + three flavors. Three mascots: classic, coffee (beige), chocolate (cocoa dots) (done: reel03.py) |
-| Mon Nov 30 | 04 | Gift idea for the holidays. Mascot wrapped with a green bow, tied-box photos |
+| Mon Nov 30 | 04 | Gift idea for the holidays. Mascot wrapped with a green bow, tied-box photos (done: reel04.py) |
 | Thu Dec 3  | 05 | Swiss story: meringues with Gruyere double cream. Mascot dives into a cream bowl, close-up photo |
 | Mon Dec 7  | 06 | Free local delivery Temecula. Mascot drives a tiny delivery car on a map |
 | Thu Dec 10 | 07 | Free box for waiting-list sign-ups. Mascot unwraps a gift, a second mascot pops out |
