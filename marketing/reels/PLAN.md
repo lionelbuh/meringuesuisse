@@ -1,6 +1,6 @@
 # Instagram Reels plan (internal, not linked from the site)
 
-Scripts: `tg.py` (mascot drawing helpers + Thanksgiving reel), `petites.py` (Reel 01 "Meet PETITES"), `reel02.py` (Meiringen legend), `reel03.py` (three flavors), `reel04.py` (gift idea), `reel05.py` (Gruyère double cream), `reel06.py` (free local delivery), `reel07.py` (free box), `reel08.py` (Swiss vs French vs Italian), `news.py` + `news_music.py` (FrontStreetMakers news reel with music).
+Scripts: `tg.py` (mascot drawing helpers + Thanksgiving reel), `petites.py` (Reel 01 "Meet PETITES"), `reel02.py` (Meiringen legend), `reel03.py` (three flavors), `reel04.py` (gift idea), `reel05.py` (Gruyère double cream), `reel06.py` (free local delivery), `reel07.py` (free box), `reel08.py` (Swiss vs French vs Italian), `story_freebox.py` (Instagram story: extra free box, with space for a link sticker), `news.py` + `news_music.py` (FrontStreetMakers news reel with music).
 Run `./get-fonts.sh` first, then `python3 petites.py out.mp4` or `python3 petites.py preview frames.png`.
 Real photos come from `../../images/`. Output: 1080x1920, 30 fps, no audio (music is added in Instagram).
 
