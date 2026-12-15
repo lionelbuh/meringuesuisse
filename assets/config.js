@@ -17,6 +17,13 @@ window.SITE = {
   // Top banner + shop sign-up form offering a free-box code. Set to false to hide them.
   freeBoxSignup: true,
 
+  // Seasonal banner shown above the free-box banner on every page until "until" (then it
+  // disappears by itself). Set to null to hide it right away.
+  holidayNotice: {
+    html: "🎄 Christmas orders: order by <strong>Fri, Dec 18</strong> for shipping · by <strong>Sun, Dec 20</strong> for free local delivery.",
+    until: "2026-12-21T08:00:00Z"   // = Dec 21, midnight Pacific
+  },
+
   // Label of the checkout button when sales are open.
   checkoutLabel: "Checkout",
 

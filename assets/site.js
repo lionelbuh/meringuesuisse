@@ -3,6 +3,11 @@
   if(S.salesOpen)document.documentElement.classList.add("sales-open");
   if(S.freeBoxSignup)document.documentElement.classList.add("promo-on");
   var $=function(s,r){return (r||document).querySelector(s)};
+  // ---- seasonal banner (config.holidayNotice), hidden automatically after its end date
+  (function(){var h=S.holidayNotice;if(!h||!h.html||document.getElementById("thanks"))return;
+    if(h.until&&Date.now()>=Date.parse(h.until))return;
+    var el=document.createElement("div");el.className="holiday-bar";el.setAttribute("role","note");el.innerHTML=h.html;
+    var ref=document.querySelector(".promo-bar")||document.querySelector(".site-header");if(ref)ref.parentNode.insertBefore(el,ref)})();
   var money=function(n){return "$"+Number(n).toFixed(2)};
   var load=function(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
   var save=function(c){try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}; count();};
