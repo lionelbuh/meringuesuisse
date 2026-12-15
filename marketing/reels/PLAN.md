@@ -39,7 +39,7 @@ Common: #meringuesuisse #swissmeringues #meringues #temecula #temeculavalley #te
 ## Batch 2: Christmas & New Year (reels Mon & Thu ~7am Pacific)
 | Date | Reel | Topic / gag idea |
 |---|---|---|
-| Thu Dec 17 | 09 | Order early for Christmas. Mascot in a Santa hat checks a calendar (use the owner's order deadline if given, else "order early") |
+| Thu Dec 17 | 09 | Order for Christmas. Mascot in a Santa hat checks a calendar. Deadlines from the owner: order by Fri Dec 18 for shipping, by Sun Dec 20 for free local delivery |
 | Mon Dec 21 | 10 | Swiss story: the Christmas cookie plate (Mailänderli, Brunsli, Zimtsterne, Spitzbuben) + PETITES |
 | Thu Dec 24 | 11 | Merry Christmas. Meringue ornaments on a tree, mascot puts the star on top |
 | Mon Dec 28 | 12 | How a Swiss meringue is made (behind the scenes, drawn): water bath, whip, pipe, slow bake, tie the box |
@@ -48,7 +48,7 @@ Common: #meringuesuisse #swissmeringues #meringues #temecula #temeculavalley #te
 | Thu Jan 7  | 15 | Which flavor are you? Quiz with the three flavor mascots (then ask the owner about the next batch / Valentine's) |
 
 Captions batch 2:
-- 09: Christmas is coming 🎄 Our PETITES are made to order in small batches, so order early: ready in 3 to 5 business days, then free local delivery in the Temecula area or shipping across California. meringuesuisse.com (link in bio) #christmasgifts #giftideas #stockingstuffers #shoplocal
+- 09: Christmas is coming 🎄 Last days to order your PETITES: order by Friday, Dec 18 for shipping across California, and by Sunday, Dec 20 for free local delivery in the Temecula area. meringuesuisse.com (link in bio) #christmasgifts #giftideas #stockingstuffers #shoplocal
 - 10: The Swiss Christmas cookie plate 🇨🇭🍪 In Switzerland, December means Mailänderli, Brunsli, Zimtsterne and Spitzbuben, baked at home and shared with family. Which one would you try first? Our PETITES love a spot on the cookie plate too! #swisschristmas #christmascookies #guetzli #swissstories
 - 11: Merry Christmas from Meringue Suisse 🎄 Thank you for making our first holiday season so sweet. Frohe Weihnachten · Joyeux Noël · Buon Natale! #merrychristmas #joyeuxnoel #froheweihnachten #buonnatale
 - 12: How a Swiss meringue is made ✨ Egg whites and sugar warmed over a water bath, whipped until glossy, piped by hand, then dried slowly in a low oven. Finally: nine in a box, tied by hand. #behindthescenes #howitsmade #swissmeringue #smallbatch
@@ -59,13 +59,13 @@ Captions batch 2:
 ## Feed posts (photo / carousel, Saturdays ~9am Pacific, 1080x1350 slides, script posts.py)
 | Date | Post | Content |
 |---|---|---|
-| Sat Dec 19 | P1 | Carousel "A little Swiss gift" (4 slides): tied box photo, the three flavors + prices, delivery/shipping, order slide |
+| Sat Dec 19 | P1 | Carousel "A little Swiss gift" (4 slides): tied box photo, the three flavors + prices, last call for free local delivery (order by Sun Dec 20; shipping deadline Dec 18 has passed), order slide |
 | Sat Dec 26 | P2 | Carousel "Keep them crisp" (4 slides, from the FAQ): original box · cool, dry place away from humidity and sun · no fridge · enjoy within 10 days |
 | Sat Jan 2  | P3 | Single image "Happy Berchtoldstag!" (Jan 2, a holiday in many Swiss cantons) |
 | Sat Jan 9  | P4 | Single photo: the little story card in every box (quote the card text from the site/story card) |
 
 Captions posts:
-- P1: Still looking for a little gift? 🎁 PETITES: nine Swiss meringues in a kraft box, tied by hand with green and white twine. Classic $14.90 · Coffee & Chocolate $15.90. Free local delivery in the Temecula area · Shipping across California. Swipe ➡️ #giftideas #christmasgifts #hostessgift #shoplocal
+- P1: Still looking for a little gift? 🎁 PETITES: nine Swiss meringues in a kraft box, tied by hand with green and white twine. Classic $14.90 · Coffee & Chocolate $15.90. Last call for Christmas: order by Sunday, Dec 20 for free local delivery in the Temecula area. Swipe ➡️ #giftideas #christmasgifts #hostessgift #shoplocal
 - P2: How to keep your meringues crisp 🌬️ Keep them in their original box, in a cool, dry place away from humidity and direct sunlight. No need to refrigerate. For the best crispness and flavor, enjoy them within 10 days. Save this post! #bakingtips #meringuetips #kitchentips
 - P3: Happy Berchtoldstag! 🇨🇭 In many Swiss cantons, January 2nd is a holiday too: one more day to celebrate the new year with family and friends. Here's to 2027! #berchtoldstag #switzerland #swissstories #happynewyear
 - P4: Every box comes with a little story card 💌 Switzerland has a way of making simple things feel special. That's what we bake into every box of PETITES. #handmade #smallbusiness #swisstradition #giftbox
