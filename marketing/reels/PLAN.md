@@ -39,7 +39,7 @@ Common: #meringuesuisse #swissmeringues #meringues #temecula #temeculavalley #te
 ## Batch 2: Christmas & New Year (reels Mon & Thu ~7am Pacific)
 | Date | Reel | Topic / gag idea |
 |---|---|---|
-| Thu Dec 17 | 09 | Order for Christmas. Mascot in a Santa hat checks a calendar. Deadlines from the owner: order by Fri Dec 18 for shipping, by Sun Dec 20 for free local delivery |
+| Thu Dec 17 | 09 | Order for Christmas. Mascot in a Santa hat checks a calendar. Deadlines from the owner: order by Fri Dec 18 for shipping, by Sun Dec 20 for free local delivery (done: reel09.py) |
 | Mon Dec 21 | 10 | Swiss story: the Christmas cookie plate (Mailänderli, Brunsli, Zimtsterne, Spitzbuben) + PETITES |
 | Thu Dec 24 | 11 | Merry Christmas. Meringue ornaments on a tree, mascot puts the star on top |
 | Mon Dec 28 | 12 | How a Swiss meringue is made (behind the scenes, drawn): water bath, whip, pipe, slow bake, tie the box |
