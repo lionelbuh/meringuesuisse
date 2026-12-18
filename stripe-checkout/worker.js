@@ -14,7 +14,7 @@
 
    Requests (POST, JSON body):
      { items, promo? }                       → { url }   create the payment page
-     { action: "check", code }               → { ok, code, amount, label } | { ok:false, error }
+     { action: "check", code }               → { ok, code, amount, label, giveaway, zips? } | { ok:false, error }
      { action: "admin-generate", count, batch }   (Authorization: Bearer ADMIN_TOKEN) → { codes:[...] }
      { action: "admin-status" }                   (Authorization: Bearer ADMIN_TOKEN) → { codes:[...] }
    ========================================================================== */
@@ -52,6 +52,18 @@ const FREE_BOX = { couponId: "ms-free-box", name: "Free box (PETITES)", amount: 
 const CODE_PREFIX = "PETITES-";
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I/L
 const CODE_LENGTH = 6;
+// Holiday giveaway: one public code, one free box per order, NO purchase needed.
+// Free local delivery only in GIVEAWAY.zips; any other California address pays shipping.
+// The code is created in Stripe automatically on first use (coupon ms-free-box), so it shows in
+// the Stripe dashboard with its redemption count; deactivate it there to stop the offer early.
+const GIVEAWAY = {
+  code: "SWISSGIFT",
+  end: Date.parse("2027-01-11T08:00:00Z"), // through Sun Jan 10, 11:59 pm Pacific
+  zips: ["92590", "92591", "92592", "92562", "92563", "92595", "92596"],
+  maxRedemptions: 100
+};
+const isGiveaway = code => normalizeCode(code) === GIVEAWAY.code;
+
 const MAX_GENERATE_PER_CALL = 20; // stays under the Workers free-plan subrequest limit
 
 // Free local delivery (front door) — Temecula + ~10 miles. Keep in sync with assets/config.js.
@@ -103,8 +115,10 @@ export default {
     try {
       if (body.action === "check") {
         const promo = await findFreeBoxCode(stripe, body.code);
-        if (!promo) return json({ ok: false, error: "This code is not valid or has already been used." });
-        return json({ ok: true, code: promo.code, amount: FREE_BOX.amount, label: FREE_BOX.label });
+        if (!promo) return json({ ok: false, error: isGiveaway(body.code) ? "Sorry, this offer has ended." : "This code is not valid or has already been used." });
+        const g = isGiveaway(promo.code);
+        return json({ ok: true, code: promo.code, amount: FREE_BOX.amount, label: FREE_BOX.label,
+          giveaway: g, zips: g ? GIVEAWAY.zips : undefined });
       }
       if (body.action === "admin-generate" || body.action === "admin-status") {
         const why = adminProblem(request, env);
@@ -126,8 +140,10 @@ export default {
 };
 
 async function checkout(stripe, body, json) {
-  const items = body.items;
-  if (!Array.isArray(items) || !items.length) return json({ error: "Cart is empty" }, 400);
+  const items = Array.isArray(body.items) ? body.items : null;
+  const giveaway = !!body.promo && isGiveaway(body.promo);
+  // The giveaway code works on its own (free box only); everything else needs a paid box.
+  if (!items || (!items.length && !giveaway)) return json({ error: "Cart is empty" }, 400);
 
   const params = new URLSearchParams();
   let boxes = 0, i = 0;
@@ -144,13 +160,17 @@ async function checkout(stripe, body, json) {
   }
   if (boxes > MAX_BOXES) return json({ error: "Order too large, please contact us" }, 400);
 
-  let tier = SHIPPING_TIERS.find(t => t.maxBoxes == null || boxes <= t.maxBoxes);
+  // Giveaway: the free box counts toward shipping (it ships too); other codes ship on paid boxes only.
+  const shipBoxes = boxes + (giveaway ? 1 : 0);
+  let tier = SHIPPING_TIERS.find(t => t.maxBoxes == null || shipBoxes <= t.maxBoxes);
   let estimate = ESTIMATE_SHIP, shipName = tier.name + " — USPS Ground";
   const local = body.delivery && body.delivery.method === "local";
   if (local) {
     const zip = String(body.delivery.zip || "").trim().slice(0, 5);
     if (!LOCAL_ZIPS.includes(zip))
       return json({ error: "Free local delivery is only available in the Temecula area. Please choose shipping.", deliveryInvalid: true }, 400);
+    if (giveaway && !GIVEAWAY.zips.includes(zip))
+      return json({ error: `With the free-box code, free local delivery covers ZIP ${GIVEAWAY.zips.join(", ")}. Please choose shipping.`, deliveryInvalid: true }, 400);
     tier = { price: 0 }; estimate = ESTIMATE_LOCAL; shipName = `Free local delivery — Temecula area (${zip})`;
     params.append("metadata[delivery]", "local");
     params.append("metadata[local_zip]", zip);
@@ -170,12 +190,12 @@ async function checkout(stripe, body, json) {
   params.append("shipping_options[0][shipping_rate_data][fixed_amount][amount]", tier.price);
   params.append("shipping_options[0][shipping_rate_data][fixed_amount][currency]", CURRENCY);
   params.append("phone_number_collection[enabled]", "true");
-  params.append("metadata[boxes]", boxes);
+  params.append("metadata[boxes]", shipBoxes);
 
   if (body.promo) {
     // Validate server-side; Stripe checks the code again when the payment completes.
     const promo = await findFreeBoxCode(stripe, body.promo);
-    if (!promo) return json({ error: "This code is not valid or has already been used.", promoInvalid: true }, 400);
+    if (!promo) return json({ error: giveaway ? "Sorry, this offer has ended." : "This code is not valid or has already been used.", promoInvalid: true }, 400);
     // The code ADDS one box of the customer's chosen flavor; the $14.90 coupon cancels exactly that box.
     // Shipping was already set from the paid boxes above, so the free box never raises it.
     const free = FLAVORS[body.freeFlavor] ? body.freeFlavor : "classic";
@@ -234,6 +254,10 @@ function normalizeCode(code) {
 async function findFreeBoxCode(stripe, raw) {
   const code = normalizeCode(raw);
   if (!/^[A-Z0-9-]{4,40}$/.test(code)) return null;
+  if (code === GIVEAWAY.code) {
+    if (Date.now() >= GIVEAWAY.end) return null;
+    await ensureGiveawayCode(stripe);
+  }
   const q = new URLSearchParams({ code, active: "true", limit: "1" });
   const list = await stripe("GET", "/v1/promotion_codes", q);
   const p = list.data && list.data[0];
@@ -243,6 +267,24 @@ async function findFreeBoxCode(stripe, raw) {
   if (p.max_redemptions != null && p.times_redeemed >= p.max_redemptions) return null;
   if (p.expires_at && p.expires_at * 1000 < Date.now()) return null;
   return p;
+}
+
+// Creates the public giveaway code once. If it exists in ANY state (even deactivated in the
+// dashboard to stop the offer), it is left alone.
+async function ensureGiveawayCode(stripe) {
+  const any = await stripe("GET", "/v1/promotion_codes", new URLSearchParams({ code: GIVEAWAY.code, limit: "1" }));
+  if (any.data && any.data.length) return;
+  await ensureCatalog(stripe);
+  try {
+    await stripe("POST", "/v1/promotion_codes", new URLSearchParams({
+    coupon: FREE_BOX.couponId, code: GIVEAWAY.code,
+    expires_at: String(Math.floor(GIVEAWAY.end / 1000)),
+    max_redemptions: String(GIVEAWAY.maxRedemptions),
+    "metadata[batch]": "holiday-giveaway"
+    }));
+  } catch (e) {
+    if (!/already exists/i.test(e.message || "")) throw e; // two first orders at the same moment
+  }
 }
 
 async function ensureCatalog(stripe) {

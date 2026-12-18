@@ -14,8 +14,11 @@ window.SITE = {
   // Cloudflare Worker) once the Riverside County permit is received.
   salesOpen: true,
 
-  // Top banner + shop sign-up form offering a free-box code. Set to false to hide them.
+  // Holiday giveaway banners (code SWISSGIFT: one free box, no purchase needed). They hide
+  // themselves after freeBoxUntil, or right away with freeBoxSignup: false. The code itself is
+  // checked by the worker (stripe-checkout/worker.js, GIVEAWAY), which has the same end date.
   freeBoxSignup: true,
+  freeBoxUntil: "2027-01-11T08:00:00Z",   // = end of Sun Jan 10, Pacific
 
   // Seasonal banner shown above the free-box banner on every page until "until" (then it
   // disappears by itself). Set to null to hide it right away.

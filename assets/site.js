@@ -1,7 +1,7 @@
 (function(){
   var S=window.SITE, KEY="ms_cart_v1";
   if(S.salesOpen)document.documentElement.classList.add("sales-open");
-  if(S.freeBoxSignup)document.documentElement.classList.add("promo-on");
+  var promoOn=S.freeBoxSignup&&!(S.freeBoxUntil&&Date.now()>=Date.parse(S.freeBoxUntil));if(promoOn)document.documentElement.classList.add("promo-on");
   var $=function(s,r){return (r||document).querySelector(s)};
   // ---- seasonal banner (config.holidayNotice), hidden automatically after its end date
   (function(){var h=S.holidayNotice;if(!h||!h.html||document.getElementById("thanks"))return;
@@ -90,22 +90,23 @@
   if(cartEl){
     var imgFor={classic:"images/classic.jpg?v=3",coffee:"images/coffee.jpg?v=2",chocolate:"images/chocolate.jpg?v=2"};
     var render=function(){
-      var c=load(),box=$("#lines"),sum=$("#summary");
-      if(!c.length){box.innerHTML='<div class="empty"><p class="lede">Your cart is empty.</p><div class="btn-row" style="justify-content:center"><a class="btn" href="/shop">Shop PETITES</a></div></div>';sum.hidden=true;return}
+      var c=load(),box=$("#lines"),sum=$("#summary"),pr=promo();
+      if(!c.length&&(promoOn&&S.salesOpen||pr&&pr.giveaway)){box.innerHTML='<div class="empty"><p class="lede">Your cart is empty.</p>'+(pr?'<p>Your free box is ready: choose its flavor and check out.</p>':'<p>You can still get a <strong>free box</strong>: enter code <strong class="code">SWISSGIFT</strong> in the order summary. No purchase needed.</p>')+'<div class="btn-row" style="justify-content:center"><a class="btn ghost" href="/shop">Shop PETITES</a></div></div>'}
+      else if(!c.length){box.innerHTML='<div class="empty"><p class="lede">Your cart is empty.</p><div class="btn-row" style="justify-content:center"><a class="btn" href="/shop">Shop PETITES</a></div></div>';sum.hidden=true;return}
       sum.hidden=false;var sub=0;
-      box.innerHTML=c.map(function(l,i){var s=size(l.size),f=flavor(l.flavor);if(!s||!f)return"";var up=unitPrice(l.size,l.flavor);sub+=up*l.qty;
+      if(c.length)box.innerHTML=c.map(function(l,i){var s=size(l.size),f=flavor(l.flavor);if(!s||!f)return"";var up=unitPrice(l.size,l.flavor);sub+=up*l.qty;
         return '<div class="line"><img src="'+(imgFor[l.flavor]||"images/closeup.jpg")+'" alt=""><div><h3>'+esc(S.product.name)+' — '+esc(f.name)+'</h3><div class="meta">'+esc(s.label)+' · '+money(up)+' each</div><button class="rm" data-i="'+i+'">Remove</button></div><div class="qty" aria-label="Quantity"><button data-d="-1" data-i="'+i+'" aria-label="Decrease">−</button><input value="'+l.qty+'" readonly aria-label="Quantity"><button data-d="1" data-i="'+i+'" aria-label="Increase">+</button></div></div>'}).join("");
       $("#sub").textContent=money(sub);
-      var n=boxes(c),ship=shipping(n),pr=promo(),dv=delivery(),isLocal=dv.method==="local"&&localOk(dv.zip);
+      var n=boxes(c)+(pr&&pr.giveaway?1:0),ship=n?shipping(n):0,dv=delivery(),isLocal=dv.method==="local"&&localOk(dv.zip);
       if(isLocal)ship=0;
       $("#disc-dt").hidden=$("#disc").hidden=!pr;if(pr){var ff=flavor(pr.flavor)||flavors()[0];$("#disc-dt").textContent="+1 free box ("+ff.name+")";$("#disc").textContent="Free"}
-      $("#ship").textContent=isLocal?"Free (local delivery)":ship==null?"Calculated at confirmation":ship===0?"Free":money(ship);
+      $("#ship").textContent=!n?"—":isLocal?"Free (local delivery)":ship==null?"Calculated at confirmation":ship===0?"Free":money(ship);
       renderDelivery();
       $("#total").textContent=ship==null?money(sub)+" + shipping":money(sub+ship);
       renderPromo();
       var hint=$("#ship-hint"),T=S.shippingTiers||[],fi=T.findIndex(function(t){return t.price===0});
       if(hint){var left=fi>0?T[fi-1].maxBoxes+1-n:0;
-        hint.textContent=isLocal?"":ship===0?"Your order ships free.":left>0?"Add "+left+" more box"+(left>1?"es":"")+" for free shipping.":"";}
+        hint.textContent=isLocal||!n?"":ship===0?"Your order ships free.":left>0?"Add "+left+" more box"+(left>1?"es":"")+" for free shipping.":"";}
     };
     cartEl.addEventListener("click",function(e){
       var t=e.target,i=t.dataset.i;if(i==null)return;var c=load();
@@ -116,14 +117,15 @@
     var DKEY="ms_delivery_v1",LD=S.localDelivery||{zips:[]};
     var delivery=function(){try{return JSON.parse(sessionStorage.getItem(DKEY))||{method:"ship"}}catch(e){return{method:"ship"}}};
     var setDelivery=function(d){try{sessionStorage.setItem(DKEY,JSON.stringify(d))}catch(e){}};
-    var localOk=function(z){return LD.zips.indexOf(String(z||"").trim())>=0};
+    // with the giveaway code, free local delivery covers only the giveaway ZIPs
+    var localOk=function(z){z=String(z||"").trim();var p=promo();return LD.zips.indexOf(z)>=0&&!(p&&p.giveaway&&p.zips&&p.zips.indexOf(z)<0)};
     var dbox=$("#delivery"),zipIn=$("#zip"),zipMsg=$("#zip-msg");
     var renderDelivery=function(){
       if(!dbox)return;var d=delivery();if(!LD.zips.length){dbox.hidden=true;return}
       dbox.querySelector('input[value="'+(d.method==="local"?"local":"ship")+'"]').checked=true;
       $("#local-zip").hidden=d.method!=="local";
       if(d.method==="local"&&document.activeElement!==zipIn)zipIn.value=d.zip||"";
-      zipMsg.textContent=d.method!=="local"?"":!d.zip?"Enter your ZIP code to check local delivery.":localOk(d.zip)?"Great, we deliver to your door for free.":"Sorry, ZIP "+d.zip+" is outside our local area. Please choose shipping.";
+      zipMsg.textContent=d.method!=="local"?"":!d.zip?"Enter your ZIP code to check local delivery.":localOk(d.zip)?"Great, we deliver to your door for free.":LD.zips.indexOf(d.zip)>=0?"With the free-box code, free local delivery covers ZIP "+promo().zips.join(", ")+". Please choose shipping.":"Sorry, ZIP "+d.zip+" is outside our local area. Please choose shipping.";
     };
     if(dbox){
       dbox.addEventListener("change",function(e){if(e.target.name==="delivery"){var d=delivery();d.method=e.target.value;setDelivery(d);render();if(d.method==="local")zipIn.focus()}});
@@ -142,7 +144,7 @@
         var fl=$("#free-flavors");
         if(!fl.children.length)fl.innerHTML=flavors().map(function(f){return '<input type="radio" name="free-flavor" id="ff-'+f.id+'" value="'+f.id+'"><label for="ff-'+f.id+'">'+esc(f.name)+'</label>'}).join("");
         var cur=fl.querySelector('input[value="'+(p.flavor||flavors()[0].id)+'"]');if(cur)cur.checked=true;
-        pmsg.innerHTML='Code <strong>'+esc(p.code)+'</strong> applied: we add one extra box for free. Shipping is based on your paid boxes. <button class="rm" id="promo-rm" type="button">Remove</button>';
+        pmsg.innerHTML='Code <strong>'+esc(p.code)+'</strong> applied: '+(p.giveaway?'one box of 9 is free. Free local delivery in ZIP '+esc((p.zips||[]).join(", "))+'; elsewhere, shipping applies.':'we add one extra box for free. Shipping is based on your paid boxes.')+' <button class="rm" id="promo-rm" type="button">Remove</button>';
       }
     };
     if(pbox){
@@ -151,7 +153,7 @@
         papply.disabled=true;pmsg.textContent="Checking…";
         fetch(S.checkoutEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"check",code:code})})
           .then(function(r){return r.json()}).then(function(d){
-            if(d&&d.ok){setPromo({code:d.code,label:d.label,flavor:flavors()[0].id});pin.value="";render()}
+            if(d&&d.ok){setPromo({code:d.code,label:d.label,flavor:flavors()[0].id,giveaway:!!d.giveaway,zips:d.zips||null});pin.value="";render()}
             else pmsg.textContent=(d&&d.error)||"This code is not valid or has already been used.";
           }).catch(function(){pmsg.textContent="We could not check this code. Please try again."})
           .then(function(){papply.disabled=false});
@@ -168,6 +170,7 @@
       var label=btn.textContent;btn.disabled=true;btn.textContent="Redirecting to secure payment…";
       var fail=function(why){btn.disabled=false;btn.textContent=label;m.innerHTML='Sorry, we could not open the payment page. Please try again or <a href="/contact">contact us</a>.<br><small style="opacity:.7">'+esc(String(why||""))+'</small>';m.classList.add("show");if(window.console)console.error("Checkout failed:",why)};
       var pr=promo(),dv=delivery(),payload={items:load()};if(pr){payload.promo=pr.code;payload.freeFlavor=pr.flavor}
+      if(!payload.items.length&&!(pr&&pr.giveaway)){btn.disabled=false;btn.textContent=label;pmsg.innerHTML=pr?"Please add at least one box to use this code.":"Enter code <strong>SWISSGIFT</strong> above for your free box, or add a box from the shop.";if(!pr)pin.focus();return}
       if(dv.method==="local"){if(!localOk(dv.zip)){btn.disabled=false;btn.textContent=label;render();zipIn.focus();return}payload.delivery={method:"local",zip:dv.zip}}
       fetch(S.checkoutEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
         .then(function(r){return r.text().then(function(t){try{return JSON.parse(t)}catch(e){throw new Error("Unexpected reply from checkout ("+r.status+"): "+t.slice(0,80))}})})

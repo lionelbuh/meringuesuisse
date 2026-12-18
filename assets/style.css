@@ -225,3 +225,10 @@ html:not(.promo-on) .promo-only{display:none!important}
 .shop #waitlist{margin-top:1.3rem;padding:1.2rem;background:var(--sage-soft);border:2px solid var(--sage-deep)}
 .shop #waitlist .wait{margin:0;padding:0;background:none;border:0;font-size:1rem}
 .promo .get-code{display:block;margin-top:.5rem;font-size:.88rem}
+/* holiday giveaway code */
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;background:rgba(255,255,255,.9);color:var(--sage-deep);padding:.05em .4em;border-radius:4px;border:1px dashed currentColor;white-space:nowrap}
+.promo-bar .code{background:#fff;color:var(--sage-deep)}
+.freebox .fine{color:#E2E8DA;font-size:.9rem;margin-top:.6rem}
+.freebox .fb-cta .btn{display:block;text-align:center}
+.promo .get-code{margin:.6rem 0 0;padding:.55rem .7rem;background:var(--sage-soft);border-radius:6px}
+.shop #waitlist .btn{display:block;text-align:center;margin-top:.9rem}
