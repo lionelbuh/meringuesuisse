@@ -69,3 +69,20 @@ Captions posts:
 - P2: How to keep your meringues crisp 🌬️ Keep them in their original box, in a cool, dry place away from humidity and direct sunlight. No need to refrigerate. For the best crispness and flavor, enjoy them within 10 days. Save this post! #bakingtips #meringuetips #kitchentips
 - P3: Happy Berchtoldstag! 🇨🇭 In many Swiss cantons, January 2nd is a holiday too: one more day to celebrate the new year with family and friends. Here's to 2027! #berchtoldstag #switzerland #swissstories #happynewyear
 - P4: Every box comes with a little story card 💌 Switzerland has a way of making simple things feel special. That's what we bake into every box of PETITES. #handmade #smallbusiness #swisstradition #giftbox
+
+## Holiday giveaway reel (reel_code.py, no music) — post Dec 18, 2026
+
+Code SWISSGIFT: one free box of 9, no purchase needed, until Jan 10. Free local delivery in
+92590, 92591, 92592, 92562, 92563, 92595, 92596; shipping paid elsewhere in California.
+
+Caption:
+🎁 A FREE box of 9 Swiss meringues, on us. No purchase needed.
+
+Use code SWISSGIFT in your cart at meringuesuisse.com, pick your flavor (classic, coffee or chocolate) and check out.
+🚗 Free delivery to your door in 92590, 92591, 92592, 92562, 92563, 92595 and 92596 (Temecula, Murrieta, Wildomar, French Valley).
+📦 Elsewhere in California, just pay shipping.
+
+Until January 10 · one free box per order · while supplies last. Link in bio.
+Tag a friend who deserves a sweet treat 🇨🇭
+
+#meringuesuisse #swissmeringues #meringues #temecula #temeculavalley #temeculafood #murrieta #wildomar #freebie #giveaway #cottagebakery #handmadesweets #swisstradition
