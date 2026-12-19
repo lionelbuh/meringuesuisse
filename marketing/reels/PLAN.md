@@ -59,7 +59,7 @@ Captions batch 2:
 ## Feed posts (photo / carousel, Saturdays ~9am Pacific, 1080x1350 slides, script posts.py)
 | Date | Post | Content |
 |---|---|---|
-| Sat Dec 19 | P1 | Carousel "A little Swiss gift" (4 slides): tied box photo, the three flavors + prices, last call for free local delivery (order by Sun Dec 20; shipping deadline Dec 18 has passed), order slide |
+| Sat Dec 19 | P1 (done) | Carousel "A little Swiss gift" (4 slides): tied box photo, the three flavors + prices, last call for free local delivery (order by Sun Dec 20; shipping deadline Dec 18 has passed), order slide |
 | Sat Dec 26 | P2 | Carousel "Keep them crisp" (4 slides, from the FAQ): original box · cool, dry place away from humidity and sun · no fridge · enjoy within 10 days |
 | Sat Jan 2  | P3 | Single image "Happy Berchtoldstag!" (Jan 2, a holiday in many Swiss cantons) |
 | Sat Jan 9  | P4 | Single photo: the little story card in every box (quote the card text from the site/story card) |
