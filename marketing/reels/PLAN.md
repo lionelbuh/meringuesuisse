@@ -1,3 +1,5 @@
+> **RETIRED Dec 21, 2026.** Mascot reels and these feed posts are no longer used. See marketing/lux/PLAN.md.
+
 # Instagram Reels plan (internal, not linked from the site)
 
 > **Update Dec 22, 2026: new premium direction + new price.** All boxes are now $19.90 (Classic, Coffee, Chocolate).
