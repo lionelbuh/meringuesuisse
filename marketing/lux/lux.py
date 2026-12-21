@@ -182,7 +182,7 @@ def render_still(sc, path, size=(W, H)):
 
 # ---------------------------------------------------------------- content
 CONTENT = {
-  # Mon Dec 22: launch of the premium direction
+  # Mon Dec 21: launch of the premium direction
   'r01-art': [
     dict(kind='title', dur=3.6, ground='ink', lines=[('kicker', 'MERINGUE SUISSE'), ('title', 'The Art of'), ('title-i', 'Swiss Meringue')]),
     dict(kind='window', dur=3.8, ground='ivory', photo='closeup.jpg', focus=(0.47, 0.6), zoom=(1.05, 1.16),

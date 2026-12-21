@@ -1,4 +1,4 @@
-# Meringue Suisse — Instagram, premium direction (from Dec 22, 2026)
+# Meringue Suisse — Instagram, premium direction (from Mon Dec 21, 2026)
 
 Replaces marketing/reels/PLAN.md (mascot reels and old feed posts are retired; old scheduled tasks disabled).
 
@@ -29,17 +29,18 @@ closeup.jpg (single classic, jewel) · classic.jpg (classic + sage cups) · coff
 (Matterhorn, portrait).
 
 ## Delivery log
-Delivered: 2026-12-22 (r01 reel + s01 story, sent Dec 21).
+Delivered: 2026-12-21 (r01 reel + s01 story, sent the evening of Dec 20).
 
 ## Calendar
 | Date | Feed (8 am PT) | Story (5 pm PT) |
 |---|---|---|
-| Tue Dec 22 | REEL r01 "The Art of Swiss Meringue" (manifesto: closeups of the 3 flavors, open box, end card) | s01 "A new chapter" (link sticker: new website) |
-| Wed Dec 23 | POST single "Not just a meringue." (closeup.jpg in arch, ivory) | — |
+| Mon Dec 21 | REEL r01 "The Art of Swiss Meringue" (manifesto: closeups of the 3 flavors, open box, end card) | s01 "A new chapter" (link sticker: new website) |
+| Tue Dec 22 | POST single "Not just a meringue." (closeup.jpg in arch, ivory) | — |
+| Wed Dec 23 | — | s poll "Your flavor? Classic · Coffee · Chocolate" (classic.jpg) |
 | Thu Dec 24 | REEL "Christmas Eve, Swiss style" (gift-set, box-closed, choc-tied; "Frohi Wiehnachte" / Merry Christmas) | s "Merry Christmas from Temecula" |
 | Fri Dec 25 | — | s "Joyeux Noël · Frohi Wiehnachte · Buon Natale · Bellas festas" (4 Swiss languages) |
 | Sat Dec 26 | POST carousel "Keep them crisp" (4 slides: original box · cool dry place, away from humidity and sun · no fridge · enjoy within 10 days) | — |
-| Sun Dec 27 | REEL "Three flavors. One tradition." (classic, coffee, chocolate macro, one card each) | s poll "Your flavor? Classic · Coffee · Chocolate" |
+| Sun Dec 27 | REEL "Three flavors. One tradition." (classic, coffee, chocolate macro, one card each) | s "Tied by hand" (gift-set.jpg) |
 | Mon Dec 28 | POST "The Swiss Pause" (box-open.jpg, espresso) | — |
 | Tue Dec 29 | REEL "Light as Swiss snow" (texture: closeup, classic; slow push-ins; one line per card) | s "Coffee or tea with your meringue?" poll |
 | Wed Dec 30 | POST "Chocolate. Deep and delicate." (choc-open.jpg, ink ground) | — |
@@ -64,9 +65,9 @@ Delivered: 2026-12-22 (r01 reel + s01 story, sent Dec 21).
 | Mon Jan 18 | Review with the owner: results, new real photos, plan the Valentine's month | — |
 
 ## Captions (ready to use; adapt only if the visual changes)
-- Dec 22 r01: The Art of Swiss Meringue. / Egg whites, sugar and patience, crafted in small batches. A Swiss tradition, made by hand in California.
-- Dec 22 s01: (no caption) link sticker meringuesuisse.com, text "Discover"
-- Dec 23: Not just a meringue. / A little Swiss indulgence.
+- Dec 21 r01: The Art of Swiss Meringue. / Egg whites, sugar and patience, crafted in small batches. A Swiss tradition, made by hand in California.
+- Dec 21 s01: (no caption) link sticker meringuesuisse.com, text "Discover"
+- Dec 22: Not just a meringue. / A little Swiss indulgence.
 - Dec 24: Christmas Eve, Swiss style. / A little box of something light, delicate and made by hand. Frohi Wiehnachte from our kitchen in Temecula.
 - Dec 26: Keep them crisp. / In their original box, in a cool, dry place away from humidity and direct sunlight. No need to refrigerate. Best enjoyed within 10 days. Save this for later.
 - Dec 27: Three flavors. One tradition. / Classic, coffee, chocolate. Which one is yours?
