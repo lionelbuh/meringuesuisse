@@ -58,15 +58,15 @@ window.SITE = {
     description: "Nine delicate meringues, carefully arranged in our signature gift box.",
     // Add 18 / 27 boxes later by setting enabled: true (or adding a line).
     sizes: [
-      { id: "box-9",  label: "Box of 9",  count: 9,  price: 14.90, enabled: true  },
+      { id: "box-9",  label: "Box of 9",  count: 9,  price: 19.90, enabled: true  },
       { id: "box-18", label: "Box of 18", count: 18, price: 0,     enabled: false },
       { id: "box-27", label: "Box of 27", count: 27, price: 0,     enabled: false }
     ],
     flavors: [
       // price: price of a box of 9 in this flavor (overrides the size price). Keep in sync with the worker.
-      { id: "classic",   name: "Classic",   price: 14.90, enabled: true },
-      { id: "coffee",    name: "Coffee",    price: 15.90, enabled: true },
-      { id: "chocolate", name: "Chocolate", price: 15.90, enabled: true }
+      { id: "classic",   name: "Classic",   price: 19.90, enabled: true },
+      { id: "coffee",    name: "Coffee",    price: 19.90, enabled: true },
+      { id: "chocolate", name: "Chocolate", price: 19.90, enabled: true }
     ]
   }
 };

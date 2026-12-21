@@ -28,12 +28,12 @@ const STRIPE_VERSION = "2024-06-20";
 
 // Prices in cents. Keep in sync with assets/config.js.
 const SIZES = {
-  "box-9": { label: "Box of 9", price: 1490 }
+  "box-9": { label: "Box of 9", price: 1990 }
   // "box-18": { label: "Box of 18", price: 0 },
 };
 const FLAVORS = { classic: "Classic", coffee: "Coffee", chocolate: "Chocolate" };
 // Price of a box of 9 per flavor, in cents. Keep in sync with assets/config.js.
-const FLAVOR_PRICES = { classic: 1490, coffee: 1590, chocolate: 1590 };
+const FLAVOR_PRICES = { classic: 1990, coffee: 1990, chocolate: 1990 };
 const unitPrice = (sizeId, flavor) => (sizeId === "box-9" && FLAVOR_PRICES[flavor]) || SIZES[sizeId].price;
 // Fixed Stripe product IDs (created automatically) so the free-box coupon can target them.
 const PRODUCT_ID = flavor => `ms_petites_${flavor}`;
