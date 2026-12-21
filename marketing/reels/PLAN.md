@@ -70,7 +70,7 @@ Captions posts:
 - P3: Happy Berchtoldstag! 🇨🇭 In many Swiss cantons, January 2nd is a holiday too: one more day to celebrate the new year with family and friends. Here's to 2027! #berchtoldstag #switzerland #swissstories #happynewyear
 - P4: Every box comes with a little story card 💌 Switzerland has a way of making simple things feel special. That's what we bake into every box of PETITES. #handmade #smallbusiness #swisstradition #giftbox
 
-## Holiday giveaway reel (reel_code.py, no music) — post Dec 18, 2026
+## Holiday giveaway reel (reel_code.py, no music) — CANCELLED Dec 21: no promotion for now (do not post, no codes, no free-box mentions in posts or reels)
 
 Code SWISSGIFT: one free box of 9, no purchase needed, until Jan 10. Free local delivery in
 92590, 92591, 92592, 92562, 92563, 92595, 92596; shipping paid elsewhere in California.

@@ -17,7 +17,7 @@ window.SITE = {
   // Holiday giveaway banners (code SWISSGIFT: one free box, no purchase needed). They hide
   // themselves after freeBoxUntil, or right away with freeBoxSignup: false. The code itself is
   // checked by the worker (stripe-checkout/worker.js, GIVEAWAY), which has the same end date.
-  freeBoxSignup: true,
+  freeBoxSignup: false,   // no promotion running
   freeBoxUntil: "2027-01-11T08:00:00Z",   // = end of Sun Jan 10, Pacific
 
   // Seasonal banner shown above the free-box banner on every page until "until" (then it

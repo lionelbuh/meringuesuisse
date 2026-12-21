@@ -1,7 +1,7 @@
 (function(){
   var S=window.SITE, KEY="ms_cart_v1";
   if(S.salesOpen)document.documentElement.classList.add("sales-open");
-  var promoOn=S.freeBoxSignup&&!(S.freeBoxUntil&&Date.now()>=Date.parse(S.freeBoxUntil));if(promoOn)document.documentElement.classList.add("promo-on");
+  var promoOn=S.freeBoxSignup&&!(S.freeBoxUntil&&Date.now()>=Date.parse(S.freeBoxUntil));if(promoOn)document.documentElement.classList.add("promo-on");else try{sessionStorage.removeItem("ms_promo_v1")}catch(e){}
   var $=function(s,r){return (r||document).querySelector(s)};
   // ---- seasonal banner (config.holidayNotice), hidden automatically after its end date
   (function(){var h=S.holidayNotice;if(!h||!h.html||document.getElementById("thanks"))return;

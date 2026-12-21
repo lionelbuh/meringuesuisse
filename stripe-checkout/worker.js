@@ -62,6 +62,8 @@ const GIVEAWAY = {
   zips: ["92590", "92591", "92592", "92562", "92563", "92595", "92596"],
   maxRedemptions: 100
 };
+// Master switch for ALL free-box codes (SWISSGIFT and the PETITES-... codes). false = no promo.
+const PROMOS_ENABLED = false;
 const isGiveaway = code => normalizeCode(code) === GIVEAWAY.code;
 
 const MAX_GENERATE_PER_CALL = 20; // stays under the Workers free-plan subrequest limit
@@ -115,7 +117,7 @@ export default {
     try {
       if (body.action === "check") {
         const promo = await findFreeBoxCode(stripe, body.code);
-        if (!promo) return json({ ok: false, error: isGiveaway(body.code) ? "Sorry, this offer has ended." : "This code is not valid or has already been used." });
+        if (!promo) return json({ ok: false, error: !PROMOS_ENABLED || isGiveaway(body.code) ? "Sorry, there is no promotion running right now." : "This code is not valid or has already been used." });
         const g = isGiveaway(promo.code);
         return json({ ok: true, code: promo.code, amount: FREE_BOX.amount, label: FREE_BOX.label,
           giveaway: g, zips: g ? GIVEAWAY.zips : undefined });
@@ -252,6 +254,7 @@ function normalizeCode(code) {
 }
 
 async function findFreeBoxCode(stripe, raw) {
+  if (!PROMOS_ENABLED) return null; // no promotion running: every code is refused
   const code = normalizeCode(raw);
   if (!/^[A-Z0-9-]{4,40}$/.test(code)) return null;
   if (code === GIVEAWAY.code) {
