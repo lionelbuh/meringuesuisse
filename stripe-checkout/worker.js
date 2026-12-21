@@ -57,13 +57,15 @@ const CODE_LENGTH = 6;
 // The code is created in Stripe automatically on first use (coupon ms-free-box), so it shows in
 // the Stripe dashboard with its redemption count; deactivate it there to stop the offer early.
 const GIVEAWAY = {
+  enabled: false,          // public giveaway OFF (no promotion running)
   code: "SWISSGIFT",
   end: Date.parse("2027-01-11T08:00:00Z"), // through Sun Jan 10, 11:59 pm Pacific
   zips: ["92590", "92591", "92592", "92562", "92563", "92595", "92596"],
   maxRedemptions: 100
 };
-// Master switch for ALL free-box codes (SWISSGIFT and the PETITES-... codes). false = no promo.
-const PROMOS_ENABLED = false;
+// PERSONAL codes (PETITES-XXXXXX, single use, made on promo-admin.html) that you give to a customer:
+// true = they work. The public SWISSGIFT giveaway is switched off separately (GIVEAWAY.enabled).
+const PROMOS_ENABLED = true;
 const isGiveaway = code => normalizeCode(code) === GIVEAWAY.code;
 
 const MAX_GENERATE_PER_CALL = 20; // stays under the Workers free-plan subrequest limit
@@ -117,7 +119,8 @@ export default {
     try {
       if (body.action === "check") {
         const promo = await findFreeBoxCode(stripe, body.code);
-        if (!promo) return json({ ok: false, error: !PROMOS_ENABLED || isGiveaway(body.code) ? "Sorry, there is no promotion running right now." : "This code is not valid or has already been used." });
+        if (!promo) return json({ ok: false, error: !PROMOS_ENABLED || (isGiveaway(body.code) && !GIVEAWAY.enabled) ? "This code is not valid."
+          : isGiveaway(body.code) ? "Sorry, this offer has ended." : "This code is not valid or has already been used." });
         const g = isGiveaway(promo.code);
         return json({ ok: true, code: promo.code, amount: FREE_BOX.amount, label: FREE_BOX.label,
           giveaway: g, zips: g ? GIVEAWAY.zips : undefined });
@@ -258,7 +261,7 @@ async function findFreeBoxCode(stripe, raw) {
   const code = normalizeCode(raw);
   if (!/^[A-Z0-9-]{4,40}$/.test(code)) return null;
   if (code === GIVEAWAY.code) {
-    if (Date.now() >= GIVEAWAY.end) return null;
+    if (!GIVEAWAY.enabled || Date.now() >= GIVEAWAY.end) return null;
     await ensureGiveawayCode(stripe);
   }
   const q = new URLSearchParams({ code, active: "true", limit: "1" });

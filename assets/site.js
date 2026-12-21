@@ -1,7 +1,7 @@
 (function(){
   var S=window.SITE, KEY="ms_cart_v1";
   if(S.salesOpen)document.documentElement.classList.add("sales-open");
-  var promoOn=S.freeBoxSignup&&!(S.freeBoxUntil&&Date.now()>=Date.parse(S.freeBoxUntil));if(promoOn)document.documentElement.classList.add("promo-on");else try{sessionStorage.removeItem("ms_promo_v1")}catch(e){}
+  var promoOn=S.freeBoxSignup&&!(S.freeBoxUntil&&Date.now()>=Date.parse(S.freeBoxUntil));if(promoOn)document.documentElement.classList.add("promo-on");else try{var sp=JSON.parse(sessionStorage.getItem("ms_promo_v1"));if(sp&&sp.giveaway)sessionStorage.removeItem("ms_promo_v1")}catch(e){}
   var $=function(s,r){return (r||document).querySelector(s)};
   // ---- seasonal banner (config.holidayNotice), hidden automatically after its end date
   (function(){var h=S.holidayNotice;if(!h||!h.html||document.getElementById("thanks"))return;
@@ -170,7 +170,7 @@
       var label=btn.textContent;btn.disabled=true;btn.textContent="Redirecting to secure payment…";
       var fail=function(why){btn.disabled=false;btn.textContent=label;m.innerHTML='Sorry, we could not open the payment page. Please try again or <a href="/contact">contact us</a>.<br><small style="opacity:.7">'+esc(String(why||""))+'</small>';m.classList.add("show");if(window.console)console.error("Checkout failed:",why)};
       var pr=promo(),dv=delivery(),payload={items:load()};if(pr){payload.promo=pr.code;payload.freeFlavor=pr.flavor}
-      if(!payload.items.length&&!(pr&&pr.giveaway)){btn.disabled=false;btn.textContent=label;pmsg.innerHTML=pr?"Please add at least one box to use this code.":"Enter code <strong>SWISSGIFT</strong> above for your free box, or add a box from the shop.";if(!pr)pin.focus();return}
+      if(!payload.items.length&&!(pr&&pr.giveaway)){btn.disabled=false;btn.textContent=label;pmsg.innerHTML=pr?"Please add at least one box to use this code.":"Please add a box from the shop first.";if(!pr)pin.focus();return}
       if(dv.method==="local"){if(!localOk(dv.zip)){btn.disabled=false;btn.textContent=label;render();zipIn.focus();return}payload.delivery={method:"local",zip:dv.zip}}
       fetch(S.checkoutEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
         .then(function(r){return r.text().then(function(t){try{return JSON.parse(t)}catch(e){throw new Error("Unexpected reply from checkout ("+r.status+"): "+t.slice(0,80))}})})
