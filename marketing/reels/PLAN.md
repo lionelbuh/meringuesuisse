@@ -1,5 +1,15 @@
 # Instagram Reels plan (internal, not linked from the site)
 
+> **Update Dec 22, 2026: new premium direction + new price.** All boxes are now $19.90 (Classic, Coffee, Chocolate).
+> Older scripts/captions below show the old prices ($14.90 / $15.90): never reuse them.
+> From now on: no prices on visuals and few sales messages (about 1 post in 5); create desire instead.
+> Positioning "The Art of Swiss Meringue" / "A Little Taste of Switzerland"; honest origin:
+> "A Swiss tradition, made by hand in California". Visual families: A jewel (single meringue, side light),
+> B minimal (ivory/sage, lots of space, arch frame), C gourmet (dark, chocolate/coffee textures),
+> D Swiss lifestyle (coffee, porcelain, Swiss pause, the red-and-white picnic). Mascot reels continue as the "fun" line.
+> No promotions or codes in posts.
+
+
 Scripts: `tg.py` (mascot drawing helpers + Thanksgiving reel), `petites.py` (Reel 01 "Meet PETITES"), `reel02.py` (Meiringen legend), `reel03.py` (three flavors), `reel04.py` (gift idea), `reel05.py` (Gruyère double cream), `reel06.py` (free local delivery), `reel07.py` (free box), `reel08.py` (Swiss vs French vs Italian), `story_freebox.py` (Instagram story: extra free box, with space for a link sticker), `news.py` + `news_music.py` (FrontStreetMakers news reel with music).
 Run `./get-fonts.sh` first, then `python3 petites.py out.mp4` or `python3 petites.py preview frames.png`.
 Real photos come from `../../images/`. Output: 1080x1920, 30 fps, no audio (music is added in Instagram).
