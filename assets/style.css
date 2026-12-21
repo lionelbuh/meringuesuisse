@@ -232,3 +232,40 @@ html:not(.promo-on) .promo-only{display:none!important}
 .freebox .fb-cta .btn{display:block;text-align:center}
 .promo .get-code{margin:.6rem 0 0;padding:.55rem .7rem;background:var(--sage-soft);border-radius:6px}
 .shop #waitlist .btn{display:block;text-align:center;margin-top:.9rem}
+/* homepage: premium Swiss confectionery layout */
+.lx-kicker{font-size:.78rem;letter-spacing:.28em;color:var(--sage-deep,#4e5c42);margin:0 0 1rem;font-weight:600}
+.lx-statement{background:#FBF8F1;text-align:center;padding:clamp(4.5rem,10vw,8rem) 0}
+.lx-statement h2{font-size:clamp(2.2rem,5.2vw,3.9rem);line-height:1.08;font-weight:400;margin:0 auto;max-width:20ch}
+.lx-statement h2 em{color:var(--sage-deep,#4e5c42)}
+.lx-body{max-width:34rem;margin:1.8rem auto 0;font-size:1.08rem;line-height:1.8;color:#5b5a53}
+.lx-facts{list-style:none;display:flex;justify-content:center;gap:clamp(1.5rem,6vw,4.5rem);padding:0;margin:3rem 0 0}
+.lx-facts li{display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.lx-facts b{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:2.6rem;line-height:1;color:var(--ink,#2a2a27)}
+.lx-facts span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#7a786f}
+.lx-collection{background:#24231F;color:#F3EEE3;padding:clamp(4rem,9vw,7rem) 0}
+.lx-collection h2{color:#F3EEE3;font-weight:400}
+.lx-collection .lx-kicker{color:#b9c4a8}
+.lx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:2.6rem}
+.lx-cards a{color:inherit;text-decoration:none;text-align:center}
+.lx-cards .ph{aspect-ratio:4/5;overflow:hidden;background:#111}
+.lx-cards img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.lx-cards a:hover img{transform:scale(1.04)}
+.lx-cards h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:1.9rem;letter-spacing:.04em;margin:1.2rem 0 .3rem;color:#F3EEE3}
+.lx-cards p{color:#c9c3b5;margin:0;font-style:italic;font-family:"Cormorant Garamond",serif;font-size:1.2rem}
+.lx-price{text-align:center;margin-top:2.6rem;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:#b9b3a5}
+.lx-price a{color:#F3EEE3}
+.lx-ritual{background:#E8ECE1}
+.lx-ritual h2{font-weight:400}
+.spirit p.t+p.t{margin-top:.3rem}
+.spirit .lede{font-style:italic;margin-top:1.4rem}
+@media(max-width:760px){.lx-cards{grid-template-columns:1fr;gap:2.4rem}.lx-cards .ph{aspect-ratio:1/1}}
+.lx-picnic{background:#F3EFE6;padding:clamp(4rem,9vw,7rem) 0}
+.lx-picnic-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.lx-picnic figure{margin:0;background:#FBF8F1;padding:clamp(.8rem,1.6vw,1.2rem);box-shadow:0 30px 60px -30px rgba(40,35,25,.35);border:1px solid #e4ddcf}
+.lx-picnic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%}
+.lx-picnic h2{font-weight:400;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.08;margin:1.2rem 0 1.4rem}
+.lx-picnic h2 em{color:#B3262E}
+.lx-picnic p{color:#5b5a53;line-height:1.8;max-width:30rem}
+.lx-rule{display:block;width:44px;height:2px;background:#D52B1E}
+.lx-link{display:inline-block;margin-top:1.2rem;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink,#2a2a27);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.3rem}
+@media(max-width:760px){.lx-picnic-in{grid-template-columns:1fr}.lx-picnic .text{text-align:center}.lx-picnic p{margin-inline:auto}.lx-rule{margin:0 auto}}
