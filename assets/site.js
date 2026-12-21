@@ -48,13 +48,13 @@
       classic:{src:"images/hero.jpg",alt:"Kraft box of nine classic Swiss meringues in sage-green cups"},
       coffee:{src:"images/coffee-open.jpg",alt:"Open kraft box of nine coffee meringues",pos:"30% 50%",gallery:[
         {src:"images/coffee-open.jpg",alt:"Open kraft box of nine coffee meringues",pos:"30% 50%"},
-        {src:"images/coffee-tied.jpg?v=2",alt:"Box of coffee meringues tied with twine and a Coffee Meringue tag",pos:"50% 50%"},
+        {src:"images/coffee-tied.jpg?v=3",alt:"Box of coffee meringues tied with twine and a Coffee Meringue tag",pos:"50% 50%"},
         {src:"images/coffee-closeup.jpg",alt:"Close-up of a coffee meringue beside coffee beans",pos:"40% 50%"}]},
       chocolate:{src:"images/choc-open.jpg",alt:"Open kraft box of nine chocolate meringues dusted with cocoa",pos:"30% 50%",gallery:[
         {src:"images/choc-open.jpg",alt:"Open kraft box of nine chocolate meringues dusted with cocoa",pos:"30% 50%"},
-        {src:"images/choc-tied.jpg?v=2",alt:"Box of chocolate meringues tied with twine and a Meringue Suisse tag",pos:"30% 50%"},
+        {src:"images/choc-tied.jpg?v=3",alt:"Box of chocolate meringues tied with twine and a Meringue Suisse tag",pos:"30% 50%"},
         {src:"images/choc-closeup.jpg",alt:"Close-up of a chocolate meringue dusted with cocoa",pos:"50% 50%"},
-        {src:"images/chocolate.jpg?v=2",alt:"Chocolate meringues in their box beside pieces of dark chocolate and an espresso",pos:"25% 50%"}]}
+        {src:"images/chocolate.jpg?v=3",alt:"Chocolate meringues in their box beside pieces of dark chocolate and an espresso",pos:"25% 50%"}]}
     };
     // small photos under the main photo: per-flavor set when defined, else the default set
     var thumbsEl=$(".thumbs"),defaultThumbs=thumbsEl?thumbsEl.innerHTML:"";
@@ -88,7 +88,7 @@
   // ---- cart page
   var cartEl=$("#cart");
   if(cartEl){
-    var imgFor={classic:"images/classic.jpg?v=3",coffee:"images/coffee.jpg?v=2",chocolate:"images/chocolate.jpg?v=2"};
+    var imgFor={classic:"images/classic.jpg?v=3",coffee:"images/coffee.jpg?v=3",chocolate:"images/chocolate.jpg?v=3"};
     var render=function(){
       var c=load(),box=$("#lines"),sum=$("#summary"),pr=promo();
       if(!c.length&&(promoOn&&S.salesOpen||pr&&pr.giveaway)){box.innerHTML='<div class="empty"><p class="lede">Your cart is empty.</p>'+(pr?'<p>Your free box is ready: choose its flavor and check out.</p>':'<p>You can still get a <strong>free box</strong>: enter code <strong class="code">SWISSGIFT</strong> in the order summary. No purchase needed.</p>')+'<div class="btn-row" style="justify-content:center"><a class="btn ghost" href="/shop">Shop PETITES</a></div></div>'}
