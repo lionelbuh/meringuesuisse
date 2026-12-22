@@ -196,6 +196,11 @@ CONTENT = {
     dict(kind='end', dur=3.4, ground='ivory'),
   ],
 }
+POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
+  'p01-not-just': [dict(kind='window', dur=1, ground='ivory', photo='closeup.jpg', shape='arch', box=(215, 120, 650, 830),
+                        focus=(0.47, 0.6), zoom=(1.1, 1.1), tstart=-9,
+                        lines=[('title', 'Not just a meringue.'), ('body', 'A little Swiss indulgence.')])],
+}
 STORIES = {
   's01-newlook': dict(kind='window', dur=1, ground='ivory', photo='closeup.jpg', shape='arch', box=(190, 330, 700, 900),
                       focus=(0.47, 0.6), zoom=(1.12, 1.12),
@@ -206,6 +211,11 @@ if __name__ == '__main__':
     mode, name, out = sys.argv[1], sys.argv[2], sys.argv[3]
     if mode == 'reel': render_reel(CONTENT[name], out)
     elif mode == 'story': render_scene(STORIES[name], 99).save(out)
+    elif mode == 'post':
+        os.makedirs(out, exist_ok=True); H = 1350
+        for i, sc in enumerate(POSTS[name], 1):
+            im = render_scene(sc, 99); d = ImageDraw.Draw(im, 'RGBA')
+            cross(d, W / 2, 1268, 22); im.save(os.path.join(out, f'{name}-{i}.png'))
     elif mode == 'preview':
         sc = CONTENT[name]; ts = []; acc = 0
         for s in sc: ts.append(acc + s['dur'] * 0.8); acc += s['dur']
