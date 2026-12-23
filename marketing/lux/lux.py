@@ -205,6 +205,9 @@ STORIES = {
   's01-newlook': dict(kind='window', dur=1, ground='ivory', photo='closeup.jpg', shape='arch', box=(190, 330, 700, 900),
                       focus=(0.47, 0.6), zoom=(1.12, 1.12),
                       lines=[('kicker', 'A NEW CHAPTER'), ('title', 'The Art of'), ('title-i', 'Swiss Meringue'), ('small', 'DISCOVER OUR NEW HOME')]),
+  's02-poll-flavor': dict(kind='window', dur=1, ground='cream', photo='classic.jpg', shape='arch', box=(190, 250, 700, 820),
+                      focus=(0.5, 0.55), zoom=(1.05, 1.05),
+                      lines=[('kicker', 'THREE FLAVORS'), ('title', 'Your flavor?'), ('small', 'CLASSIC · COFFEE · CHOCOLATE')]),
 }
 
 if __name__ == '__main__':
