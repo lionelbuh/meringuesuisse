@@ -195,6 +195,18 @@ CONTENT = {
          lines=[('title', 'Not just a meringue.'), ('body', 'A little Swiss indulgence.')]),
     dict(kind='end', dur=3.4, ground='ivory'),
   ],
+  # Thu Dec 24: Christmas Eve
+  'r02-christmas': [
+    dict(kind='title', dur=3.4, ground='sage', lines=[('kicker', 'DECEMBER 24'), ('title', 'Christmas Eve,'), ('title-i', 'Swiss style')]),
+    dict(kind='window', dur=4.0, ground='ink', photo='gift-set.jpg', focus=(0.5, 0.45), zoom=(1.1, 1.02),
+         lines=[('kicker', 'TIED BY HAND'), ('body', 'A little box of something light')]),
+    dict(kind='window', dur=3.8, ground='cream', photo='box-closed.jpg', shape='arch', focus=(0.4, 0.5), zoom=(1.0, 1.08),
+         lines=[('title', 'Delicate.'), ('title-i', 'Made by hand.')]),
+    dict(kind='window', dur=3.6, ground='ink', photo='choc-tied.jpg', focus=(0.3, 0.5), zoom=(1.08, 1.0),
+         lines=[('kicker', 'FOR THE TABLE'), ('body', 'With coffee, after dinner')]),
+    dict(kind='title', dur=3.4, ground='ivory', lines=[('title-i', 'Frohi Wiehnachte'), ('small', 'MERRY CHRISTMAS')]),
+    dict(kind='end', dur=3.4, ground='sage', tag='From our kitchen in Temecula'),
+  ],
 }
 POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
   'p01-not-just': [dict(kind='window', dur=1, ground='ivory', photo='closeup.jpg', shape='arch', box=(215, 120, 650, 830),
@@ -202,6 +214,9 @@ POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
                         lines=[('title', 'Not just a meringue.'), ('body', 'A little Swiss indulgence.')])],
 }
 STORIES = {
+  's03-christmas': dict(kind='window', dur=1, ground='sage', photo='gift-set.jpg', shape='arch', box=(190, 250, 700, 820),
+                      focus=(0.5, 0.5), zoom=(1.06, 1.06),
+                      lines=[('kicker', 'FROHI WIEHNACHTE'), ('title', 'Merry Christmas'), ('title-i', 'from Temecula')]),
   's01-newlook': dict(kind='window', dur=1, ground='ivory', photo='closeup.jpg', shape='arch', box=(190, 330, 700, 900),
                       focus=(0.47, 0.6), zoom=(1.12, 1.12),
                       lines=[('kicker', 'A NEW CHAPTER'), ('title', 'The Art of'), ('title-i', 'Swiss Meringue'), ('small', 'DISCOVER OUR NEW HOME')]),

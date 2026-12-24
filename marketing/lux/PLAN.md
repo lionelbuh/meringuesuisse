@@ -32,6 +32,7 @@ closeup.jpg (single classic, jewel) · classic.jpg (classic + sage cups) · coff
 Delivered: 2026-12-21 (r01 reel + s01 story, sent the evening of Dec 20).
 Delivered: 2026-12-22 (p01 post "Not just a meringue.").
 Delivered: 2026-12-23 (s02 poll story "Your flavor?").
+Delivered: 2026-12-24 (r02 Christmas Eve reel + s03 Merry Christmas story).
 
 ## Calendar
 | Date | Feed (8 am PT) | Story (5 pm PT) |
