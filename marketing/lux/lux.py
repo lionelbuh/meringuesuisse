@@ -214,6 +214,10 @@ POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
                         lines=[('title', 'Not just a meringue.'), ('body', 'A little Swiss indulgence.')])],
 }
 STORIES = {
+  's04-four-languages': dict(kind='window', dur=1, ground='ivory', photo='picnic.jpg', shape='arch', box=(270, 170, 540, 620),
+                      focus=(0.5, 0.5), zoom=(1.04, 1.04),
+                      lines=[('kicker', 'FROM OUR KITCHEN TO YOURS'), ('title', 'Joyeux Noël'), ('title-i', 'Frohi Wiehnachte'),
+                             ('title', 'Buon Natale'), ('title-i', 'Bellas festas')]),
   's03-christmas': dict(kind='window', dur=1, ground='sage', photo='gift-set.jpg', shape='arch', box=(190, 250, 700, 820),
                       focus=(0.5, 0.5), zoom=(1.06, 1.06),
                       lines=[('kicker', 'FROHI WIEHNACHTE'), ('title', 'Merry Christmas'), ('title-i', 'from Temecula')]),
