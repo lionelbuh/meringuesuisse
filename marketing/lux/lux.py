@@ -209,6 +209,16 @@ CONTENT = {
   ],
 }
 POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
+  'p02-keep-crisp': [
+    dict(kind='window', dur=1, ground='ivory', photo='box-closed.jpg', shape='arch', box=(240, 110, 600, 760), focus=(0.4, 0.5), zoom=(1.06, 1.06),
+         lines=[('kicker', 'KEEP THEM CRISP · 1'), ('title', 'In their original box.'), ('body', 'Closed, just as they arrived.')]),
+    dict(kind='window', dur=1, ground='cream', photo='coffee-open.jpg', box=(240, 110, 600, 760), focus=(0.5, 0.5), zoom=(1.06, 1.06),
+         lines=[('kicker', 'KEEP THEM CRISP · 2'), ('title', 'Cool and dry.'), ('body', 'Away from humidity and sunlight.')]),
+    dict(kind='window', dur=1, ground='sage', photo='choc-open.jpg', shape='arch', box=(240, 110, 600, 760), focus=(0.5, 0.5), zoom=(1.06, 1.06),
+         lines=[('kicker', 'KEEP THEM CRISP · 3'), ('title', 'No fridge.'), ('body', 'Room temperature is best.')]),
+    dict(kind='window', dur=1, ground='ivory', photo='closeup.jpg', box=(240, 110, 600, 760), focus=(0.47, 0.6), zoom=(1.1, 1.1),
+         lines=[('kicker', 'KEEP THEM CRISP · 4'), ('title', 'Within 10 days.'), ('body', 'If they last that long.')]),
+  ],
   'p01-not-just': [dict(kind='window', dur=1, ground='ivory', photo='closeup.jpg', shape='arch', box=(215, 120, 650, 830),
                         focus=(0.47, 0.6), zoom=(1.1, 1.1), tstart=-9,
                         lines=[('title', 'Not just a meringue.'), ('body', 'A little Swiss indulgence.')])],
