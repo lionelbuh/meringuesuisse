@@ -117,7 +117,7 @@ def scene_window(base, d, u, dur, sc):
 def scene_full(base, d, u, dur, sc):
     window(base, sc['photo'], (0, 0, W, H), u, dur, focus=sc.get('focus', (0.5, 0.5)), zoom=sc.get('zoom', (1.0, 1.07)), drift=sc.get('drift', (0, 0)))
     # soft bottom shade for type
-    sh = Image.new('L', (1, H)); [sh.putpixel((0, y), int(185 * c01((y / H - 0.55) / 0.45) ** 1.4)) for y in range(H)]
+    sh = Image.new('L', (1, H)); [sh.putpixel((0, y), int(sc.get('shade', 185) * c01((y / H - 0.55) / 0.45) ** 1.4)) for y in range(H)]
     base.paste(Image.new('RGB', (W, H), (20, 18, 15)), (0, 0), sh.resize((W, H)))
     d2 = ImageDraw.Draw(base, 'RGBA')
     type_block(d2, u, sc.get('y', 1420), sc['lines'], 'ink', start=sc.get('tstart', 0.6))
@@ -207,6 +207,18 @@ CONTENT = {
     dict(kind='title', dur=3.4, ground='ivory', lines=[('title-i', 'Frohi Wiehnachte'), ('small', 'MERRY CHRISTMAS')]),
     dict(kind='end', dur=3.4, ground='sage', tag='From our kitchen in Temecula'),
   ],
+  # Sun Dec 27: three flavors, full-bleed macros
+  'r03-three-flavors': [
+    dict(kind='title', dur=3.2, ground='ivory', lines=[('title', 'Three flavors.'), ('title-i', 'One tradition.')]),
+    dict(kind='window', dur=3.8, ground='ink', photo='classic.jpg', box=(60, 140, 960, 1300), focus=(0.5, 0.5), zoom=(1.14, 1.04),
+         lines=[('kicker', 'CLASSIC'), ('body', 'Pure, light, quietly perfect')]),
+    dict(kind='window', dur=3.8, ground='cream', photo='coffee-closeup.jpg', box=(60, 140, 960, 1300), focus=(0.46, 0.5), zoom=(1.04, 1.14),
+         lines=[('kicker', 'COFFEE'), ('body', 'Gentle roasted notes')]),
+    dict(kind='window', dur=3.8, ground='ink', photo='choc-closeup.jpg', box=(60, 140, 960, 1300), focus=(0.47, 0.5), zoom=(1.14, 1.04),
+         lines=[('kicker', 'CHOCOLATE'), ('body', 'Dusted with cocoa')]),
+    dict(kind='title', dur=3.2, ground='ink', lines=[('title', 'Which one'), ('title-i', 'is yours?')]),
+    dict(kind='end', dur=3.4, ground='cream'),
+  ],
 }
 POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
   'p02-keep-crisp': [
@@ -224,6 +236,9 @@ POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
                         lines=[('title', 'Not just a meringue.'), ('body', 'A little Swiss indulgence.')])],
 }
 STORIES = {
+  's05-tied-by-hand': dict(kind='window', dur=1, ground='cream', photo='gift-set.jpg', box=(170, 230, 740, 860),
+                      focus=(0.5, 0.55), zoom=(1.1, 1.1),
+                      lines=[('kicker', 'THE GIFT'), ('title', 'Tied by hand.'), ('body', 'With a little story card from Switzerland.')]),
   's04-four-languages': dict(kind='window', dur=1, ground='ivory', photo='picnic.jpg', shape='arch', box=(270, 170, 540, 620),
                       focus=(0.5, 0.5), zoom=(1.04, 1.04),
                       lines=[('kicker', 'FROM OUR KITCHEN TO YOURS'), ('title', 'Joyeux Noël'), ('title-i', 'Frohi Wiehnachte'),

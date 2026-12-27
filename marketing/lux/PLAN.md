@@ -35,6 +35,7 @@ Delivered: 2026-12-23 (s02 poll story "Your flavor?").
 Delivered: 2026-12-24 (r02 Christmas Eve reel + s03 Merry Christmas story).
 Delivered: 2026-12-25 (s04 story, greetings in 4 Swiss languages).
 Delivered: 2026-12-26 (p02 carousel "Keep them crisp", 4 slides).
+Delivered: 2026-12-27 (r03 reel "Three flavors" + s05 story "Tied by hand").
 
 ## Calendar
 | Date | Feed (8 am PT) | Story (5 pm PT) |
