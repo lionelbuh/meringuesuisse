@@ -23,7 +23,7 @@ Hashtags (pick 6–9): #meringuesuisse #theartofswissmeringue #swissmeringue #sw
 
 ## Photo library (what each is good for)
 closeup.jpg (single classic, jewel) · classic.jpg (classic + sage cups) · coffee-closeup.jpg · choc-closeup.jpg
-(gourmet macro) · box-open.jpg (open box + espresso, Swiss pause) · coffee-open.jpg · choc-open.jpg
+(gourmet macro) · box-open.jpg (open box + espresso, Swiss pause; crop out the right-hand card: its lettering is garbled, use focus (0.3, 0.45) zoom 1.2) · coffee-open.jpg · choc-open.jpg
 (dark, gourmet) · gift-set.jpg / box-closed.jpg / coffee-tied.jpg / choc-tied.jpg (the gift, twine, tag)
 · story-card.jpg (the card in every box) · picnic.jpg (red-and-white picnic, portrait) · switzerland.jpg
 (Matterhorn, portrait).
@@ -36,6 +36,7 @@ Delivered: 2026-12-24 (r02 Christmas Eve reel + s03 Merry Christmas story).
 Delivered: 2026-12-25 (s04 story, greetings in 4 Swiss languages).
 Delivered: 2026-12-26 (p02 carousel "Keep them crisp", 4 slides).
 Delivered: 2026-12-27 (r03 reel "Three flavors" + s05 story "Tied by hand").
+Delivered: 2026-12-28 (p03 post "The Swiss Pause").
 
 ## Calendar
 | Date | Feed (8 am PT) | Story (5 pm PT) |

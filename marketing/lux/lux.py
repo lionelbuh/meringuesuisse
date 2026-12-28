@@ -221,6 +221,8 @@ CONTENT = {
   ],
 }
 POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
+  'p03-swiss-pause': [dict(kind='window', dur=1, ground='sage', photo='box-open.jpg', box=(150, 100, 780, 690), focus=(0.3, 0.45), zoom=(1.2, 1.2),
+                           lines=[('kicker', 'THE SWISS PAUSE'), ('title', 'Coffee, and a little'), ('title-i', 'something sweet.')])],
   'p02-keep-crisp': [
     dict(kind='window', dur=1, ground='ivory', photo='box-closed.jpg', shape='arch', box=(240, 110, 600, 760), focus=(0.4, 0.5), zoom=(1.06, 1.06),
          lines=[('kicker', 'KEEP THEM CRISP · 1'), ('title', 'In their original box.'), ('body', 'Closed, just as they arrived.')]),
