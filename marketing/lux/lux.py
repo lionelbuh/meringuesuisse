@@ -219,6 +219,17 @@ CONTENT = {
     dict(kind='title', dur=3.2, ground='ink', lines=[('title', 'Which one'), ('title-i', 'is yours?')]),
     dict(kind='end', dur=3.4, ground='cream'),
   ],
+  # Tue Dec 29: texture, slow push-ins, one line per card
+  'r04-swiss-snow': [
+    dict(kind='title', dur=3.2, ground='cream', lines=[('title', 'Light as'), ('title-i', 'Swiss snow')]),
+    dict(kind='window', dur=4.2, ground='ivory', photo='closeup.jpg', shape='arch', box=(140, 260, 800, 1000), focus=(0.47, 0.6), zoom=(1.0, 1.22),
+         lines=[('title-i', 'Crisp outside.')]),
+    dict(kind='window', dur=4.2, ground='sage', photo='classic.jpg', box=(110, 230, 860, 1100), focus=(0.5, 0.55), zoom=(1.0, 1.2),
+         lines=[('title-i', 'Delicate within.')]),
+    dict(kind='window', dur=4.2, ground='ivory', photo='closeup.jpg', shape='arch', box=(140, 260, 800, 1000), focus=(0.55, 0.45), zoom=(1.35, 1.6),
+         lines=[('title-i', 'A little peak, by hand.')]),
+    dict(kind='end', dur=3.4, ground='ink'),
+  ],
 }
 POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
   'p03-swiss-pause': [dict(kind='window', dur=1, ground='sage', photo='box-open.jpg', box=(150, 100, 780, 690), focus=(0.3, 0.45), zoom=(1.2, 1.2),
@@ -238,6 +249,9 @@ POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
                         lines=[('title', 'Not just a meringue.'), ('body', 'A little Swiss indulgence.')])],
 }
 STORIES = {
+  's06-poll-coffee-tea': dict(kind='window', dur=1, ground='ivory', photo='coffee-open.jpg', shape='arch', box=(190, 250, 700, 820),
+                      focus=(0.33, 0.5), zoom=(1.18, 1.18),
+                      lines=[('kicker', 'THE SWISS PAUSE'), ('title', 'Coffee or tea'), ('title-i', 'with your meringue?')]),
   's05-tied-by-hand': dict(kind='window', dur=1, ground='cream', photo='gift-set.jpg', box=(170, 230, 740, 860),
                       focus=(0.5, 0.55), zoom=(1.1, 1.1),
                       lines=[('kicker', 'THE GIFT'), ('title', 'Tied by hand.'), ('body', 'With a little story card from Switzerland.')]),
