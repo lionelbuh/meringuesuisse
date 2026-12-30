@@ -38,6 +38,7 @@ Delivered: 2026-12-26 (p02 carousel "Keep them crisp", 4 slides).
 Delivered: 2026-12-27 (r03 reel "Three flavors" + s05 story "Tied by hand").
 Delivered: 2026-12-28 (p03 post "The Swiss Pause").
 Delivered: 2026-12-29 (r04 reel "Light as Swiss snow" + s06 poll story "Coffee or tea").
+Delivered: 2026-12-30 (p04 post "Chocolate. Deep and delicate.").
 
 ## Calendar
 | Date | Feed (8 am PT) | Story (5 pm PT) |
