@@ -230,6 +230,18 @@ CONTENT = {
          lines=[('title-i', 'A little peak, by hand.')]),
     dict(kind='end', dur=3.4, ground='ink'),
   ],
+  # Thu Dec 31: New Year's Eve, gentle, all ivory
+  'r05-small-pleasures': [
+    dict(kind='title', dur=3.4, ground='ivory', lines=[('kicker', 'DECEMBER 31'), ('title', 'To small pleasures'), ('title-i', 'in 2027')]),
+    dict(kind='window', dur=4.0, ground='ivory', photo='switzerland.jpg', shape='arch', box=(170, 220, 740, 960), focus=(0.5, 0.4), zoom=(1.0, 1.1),
+         lines=[('title-i', 'To where it began.')]),
+    dict(kind='window', dur=3.8, ground='ivory', photo='hero.jpg', box=(110, 260, 860, 860), focus=(0.5, 0.5), zoom=(1.08, 1.0),
+         lines=[('title-i', 'To slow mornings.')]),
+    dict(kind='window', dur=3.8, ground='ivory', photo='coffee-tied.jpg', shape='arch', box=(170, 220, 740, 960), focus=(0.5, 0.5), zoom=(1.0, 1.08),
+         lines=[('title-i', 'To good company.')]),
+    dict(kind='title', dur=3.4, ground='ivory', lines=[('title', 'Thank you'), ('title-i', 'for a sweet first season.')]),
+    dict(kind='end', dur=3.6, ground='ivory', tag='Happy New Year · E guets Nöis!'),
+  ],
 }
 POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
   'p04-chocolate': [dict(kind='window', dur=1, ground='ink', photo='choc-open.jpg', shape='arch', box=(240, 100, 600, 700), focus=(0.33, 0.5), zoom=(1.2, 1.2),
@@ -251,6 +263,9 @@ POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
                         lines=[('title', 'Not just a meringue.'), ('body', 'A little Swiss indulgence.')])],
 }
 STORIES = {
+  's07-new-year': dict(kind='window', dur=1, ground='cream', photo='switzerland.jpg', shape='arch', box=(190, 230, 700, 860),
+                      focus=(0.5, 0.4), zoom=(1.04, 1.04),
+                      lines=[('kicker', 'HAPPY NEW YEAR'), ('title-i', 'E guets Nöis!'), ('small', 'FROM OUR KITCHEN IN TEMECULA')]),
   's06-poll-coffee-tea': dict(kind='window', dur=1, ground='ivory', photo='coffee-open.jpg', shape='arch', box=(190, 250, 700, 820),
                       focus=(0.33, 0.5), zoom=(1.18, 1.18),
                       lines=[('kicker', 'THE SWISS PAUSE'), ('title', 'Coffee or tea'), ('title-i', 'with your meringue?')]),
