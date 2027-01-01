@@ -263,6 +263,9 @@ POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
                         lines=[('title', 'Not just a meringue.'), ('body', 'A little Swiss indulgence.')])],
 }
 STORIES = {
+  's08-simple-things': dict(kind='window', dur=1, ground='ivory', photo='hero.jpg', shape='arch', box=(190, 240, 700, 840),
+                      focus=(0.45, 0.5), zoom=(1.04, 1.04),
+                      lines=[('kicker', '2027'), ('title', 'Here’s to'), ('title-i', 'the simple things.')]),
   's07-new-year': dict(kind='window', dur=1, ground='cream', photo='switzerland.jpg', shape='arch', box=(190, 230, 700, 860),
                       focus=(0.5, 0.4), zoom=(1.04, 1.04),
                       lines=[('kicker', 'HAPPY NEW YEAR'), ('title-i', 'E guets Nöis!'), ('small', 'FROM OUR KITCHEN IN TEMECULA')]),
