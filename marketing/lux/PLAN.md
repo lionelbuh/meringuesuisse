@@ -28,6 +28,19 @@ closeup.jpg (single classic, jewel) · classic.jpg (classic + sage cups) · coff
 · story-card.jpg (the card in every box) · picnic.jpg (red-and-white picnic, portrait) · switzerland.jpg
 (Matterhorn, portrait).
 
+## Reserve (made but not published)
+The owner published nothing between Dec 26 and Jan 1. These items are evergreen and can be reused.
+A REUSE line in the calendar means: send the existing file again, with its caption from the Captions list (original date). Don't build anything new.
+If the scratchpad was wiped, re-render with lux.py (deterministic) under the original file name.
+- r03 reel "Three flavors" — `lux.py reel r03-three-flavors` — caption Dec 27 — planned Jan 3
+- p02 carousel "Keep them crisp" (4 slides) — `lux.py post p02-keep-crisp` — caption Dec 26 — planned Jan 4
+- s05 story "Tied by hand" — `lux.py story s05-tied-by-hand` — planned Jan 8
+- p04 post "Chocolate" — `lux.py post p04-chocolate` — caption Dec 30 — planned Jan 9
+- s06 poll story "Coffee or tea" — `lux.py story s06-poll-coffee-tea` — planned Jan 9
+- p03 post "The Swiss Pause" — `lux.py post p03-swiss-pause` — caption Dec 28 — planned Jan 11
+- r04 reel "Light as Swiss snow" — `lux.py reel r04-swiss-snow` — caption Dec 29 — planned Jan 13
+- Seasonal, keep for next year: r02 Christmas Eve, s03 Merry Christmas, r05 New Year's Eve, s07 E guets Nöis.
+
 ## Delivery log
 Delivered: 2026-12-21 (r01 reel + s01 story, sent the evening of Dec 20).
 Delivered: 2026-12-22 (p01 post "Not just a meringue.").
@@ -58,17 +71,17 @@ Delivered: 2027-01-01 (s08 story "Here’s to the simple things.").
 | Thu Dec 31 | REEL "To small pleasures in 2027" (gentle, ivory, end card "Happy New Year") | s "Happy New Year · E guets Nöis!" |
 | Fri Jan 1 | — | s "2027. Here's to the simple things." |
 | Sat Jan 2 | POST "Berchtoldstag" (switzerland.jpg; Jan 2 is a holiday in many Swiss cantons) | — |
-| Sun Jan 3 | REEL "Coffee. Gentle roasted notes." (coffee-closeup, coffee-open, coffee-tied) | s poll "Espresso or cappuccino?" |
-| Mon Jan 4 | POST carousel "The Art of Swiss Meringue" (3 slides: egg whites · sugar · patience) | — |
+| Sun Jan 3 | REUSE REEL r03 "Three flavors. One tradition." (reserve) | s poll "Espresso or cappuccino?" (new) |
+| Mon Jan 4 | REUSE POST carousel p02 "Keep them crisp" (reserve) | — |
 | Tue Jan 5 | REEL "From Switzerland to California" (switzerland.jpg → picnic.jpg → box; founder's Swiss roots, made in Temecula) | s "Made by hand in small batches" |
 | Wed Jan 6 | POST "Red and white, like home." (picnic.jpg) | — |
 | Thu Jan 7 | REEL "The gift" (box-closed, gift-set, story-card; "Tied by hand.") — soft sales: "Give a little Switzerland · link in bio" | s link sticker "Shop the collection" |
-| Fri Jan 8 | POST "The little card in every box" (story-card.jpg) | — |
-| Sat Jan 9 | REEL "Chocolate" (choc-closeup, choc-open, choc-tied; ink ground) | s poll "Dark ground or light? Which do you prefer?" |
+| Fri Jan 8 | POST "The little card in every box" (story-card.jpg) | REUSE s05 "Tied by hand" (reserve) |
+| Sat Jan 9 | REUSE POST p04 "Chocolate. Deep and delicate." (reserve) | REUSE s06 poll "Coffee or tea" (reserve) |
 | Sun Jan 10 | POST "Some things are better in their simplest form." (classic.jpg, arch) | — |
-| Mon Jan 11 | REEL "The Swiss pause, 4 pm" (box-open, coffee-open; ritual) | s "Tag someone you'd share a coffee with" |
+| Mon Jan 11 | REUSE POST p03 "The Swiss Pause" (reserve) | s "Tag someone you'd share a coffee with" (new) |
 | Tue Jan 12 | POST carousel "Pair it with" (espresso · Earl Grey tea · fresh berries · a glass of bubbly) | — |
-| Wed Jan 13 | REEL "Classic. Pure, light." (closeup, classic, hero.jpg) | s link sticker "New: meringuesuisse.com" |
+| Wed Jan 13 | REUSE REEL r04 "Light as Swiss snow" (reserve) | s link sticker "New: meringuesuisse.com" (new) |
 | Thu Jan 14 | POST "Valentine's, the Swiss way" teaser (gift-set, cream ground) | — |
 | Fri Jan 15 | REEL "A little Swiss gift for Valentine's" — soft sales, order early | s link sticker "Order for Valentine's" |
 | Sat Jan 16 | POST "Made in small batches, in Temecula" (box-open or coffee-open) | — |
