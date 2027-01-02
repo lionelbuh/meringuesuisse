@@ -54,6 +54,7 @@ Delivered: 2026-12-29 (r04 reel "Light as Swiss snow" + s06 poll story "Coffee o
 Delivered: 2026-12-30 (p04 post "Chocolate. Deep and delicate.").
 Delivered: 2026-12-31 (r05 reel "To small pleasures in 2027" + s07 story "E guets Nöis").
 Delivered: 2027-01-01 (s08 story "Here’s to the simple things.").
+Delivered: 2027-01-02 (p05 post "Berchtoldstag").
 
 ## Calendar
 | Date | Feed (8 am PT) | Story (5 pm PT) |

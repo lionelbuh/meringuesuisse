@@ -244,6 +244,8 @@ CONTENT = {
   ],
 }
 POSTS = {   # 1080x1350 feed images: list of scenes (one per slide)
+  'p05-berchtoldstag': [dict(kind='window', dur=1, ground='sage', photo='switzerland.jpg', box=(240, 100, 600, 700), focus=(0.5, 0.45), zoom=(1.0, 1.0),
+                             lines=[('kicker', 'JANUARY 2 · BERCHTOLDSTAG'), ('title', 'One more day'), ('title-i', 'to celebrate.')])],
   'p04-chocolate': [dict(kind='window', dur=1, ground='ink', photo='choc-open.jpg', shape='arch', box=(240, 100, 600, 700), focus=(0.33, 0.5), zoom=(1.2, 1.2),
                          lines=[('kicker', 'CHOCOLATE'), ('title', 'Deep and'), ('title-i', 'delicate.')])],
   'p03-swiss-pause': [dict(kind='window', dur=1, ground='sage', photo='box-open.jpg', box=(150, 100, 780, 690), focus=(0.3, 0.45), zoom=(1.2, 1.2),
